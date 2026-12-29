@@ -1,23 +1,421 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.page {
+  --paper: #f8f6f0;
+  --panel: #fffdf8;
+  --ink: #182b25;
+  --subtle: #4f655c;
+  --line: #d8ded4;
+  --accent: #235849;
+  --accent-wash: #e9efe9;
+  --specimen: #173b32;
+  --specimen-ink: #f8f3e7;
+  --specimen-muted: #cfdbcf;
+  --specimen-line: #658277;
+  --gold: #f3d18c;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC",
+    "STSong", "SimSun", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+:global([data-theme='dark']) .page {
+  --paper: #101c18;
+  --panel: #172720;
+  --ink: #edf3e9;
+  --subtle: #b9c9bd;
+  --line: #3b5045;
+  --accent: #a8d5bc;
+  --accent-wash: #21382e;
+  --specimen: #193c32;
+  --specimen-line: #6c8a7a;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 88% 5%, var(--accent-wash) 0, transparent 57%),
+    var(--paper);
+  padding: clamp(4rem, 8vw, 7.25rem) 0 clamp(3.5rem, 7vw, 6rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 7rem);
+}
+
+.languageName {
+  display: inline-block;
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 6.3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.075em;
+}
+
+.title span {
+  display: block;
+  margin-top: 0.16em;
+  color: var(--accent);
+  font-size: 0.71em;
+  letter-spacing: -0.04em;
+}
+
+.lead {
+  max-width: 34ch;
+  margin: 1.65rem 0 1.95rem;
+  color: var(--subtle);
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.actions a {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.08rem;
+  border-radius: 0.42rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.primaryButton {
+  border: 1px solid var(--accent);
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.primaryButton:hover {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.secondaryButton {
+  color: var(--accent);
+  border: 1px solid var(--line);
+}
+
+.secondaryButton:hover {
+  color: var(--ink);
+  background: var(--accent-wash);
+}
+
+.arrow {
+  flex: none;
+  line-height: 1;
+  transition: transform 150ms ease-out;
+}
+
+.page a:hover .arrow {
+  transform: translateX(3px);
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.specimen {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.35rem);
+  border: 1px solid var(--specimen-line);
+  border-radius: 0.9rem;
+  color: var(--specimen-ink);
+  background: var(--specimen);
+  box-shadow: 0 1.25rem 3rem rgba(12, 40, 29, 0.16);
+}
+
+.specimenHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  color: var(--specimen-muted);
+  font-size: 0.85rem;
+}
+
+.specimenHeading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--gold);
+}
+
+.specimenHeading a:focus-visible {
+  outline-color: var(--gold);
+}
+
+.specimenQuote {
+  margin: clamp(1.65rem, 4vw, 2.55rem) 0 0.7rem;
+  padding: 0 0 0 0.9rem;
+  border-left: 3px solid var(--gold);
+  color: var(--specimen-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.specimenQuote p {
+  margin: 0;
+}
+
+.specimenTranslation {
+  margin: 0 0 clamp(1.8rem, 3vw, 2.7rem) 1.05rem;
+  color: var(--specimen-muted);
+  font-size: 0.95rem;
+}
+
+.gloss {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.gloss > div {
+  min-width: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--specimen-line);
+}
+
+.gloss > div:nth-child(2) {
+  border-top-color: var(--gold);
+}
+
+.gloss dt {
+  margin-bottom: 0.25rem;
+  color: var(--gold);
+  font-size: 0.77rem;
+}
+
+.gloss dd {
+  margin: 0;
+  color: var(--specimen-ink);
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  overflow-wrap: anywhere;
+}
+
+.gloss .glossMeaning {
+  margin-top: 0.16rem;
+  color: var(--specimen-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+}
+
+.quickSection {
+  border-block: 1px solid var(--line);
+  background: var(--accent-wash);
+}
+
+.quickInner {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem clamp(1.1rem, 4vw, 3.4rem);
+  padding-block: 1.25rem;
+}
+
+.quickTitle {
+  flex: none;
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.62rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quickLinks a {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.78rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--accent);
+  background: var(--panel);
+  font-size: 0.87rem;
+}
+
+.quickLinks a:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chapterSection {
+  padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(3.75rem, 8vw, 7rem);
+  scroll-margin-top: calc(var(--ifm-navbar-height, 60px) + 1rem);
+}
+
+.sectionHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.55rem 1.5rem;
+  margin-bottom: 1.6rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.sectionHeading p {
+  margin: 0;
+  color: var(--subtle);
+  font-size: 0.9rem;
+}
+
+.chapterGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.chapterGroup {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0.55rem;
+  background: var(--panel);
+}
+
+.chapterGroup h3 {
+  margin: 0;
+  padding: 1rem 1.1rem 0.8rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.chapterList {
+  margin: 0;
+  padding: 0 0.45rem 0.45rem;
+  list-style: none;
+}
+
+.chapterList li + li {
+  margin: 0;
+}
+
+.chapterList a {
+  display: grid;
+  grid-template-columns: 1.65rem minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  min-height: 2.85rem;
+  padding: 0.4rem 0.64rem;
+  border-radius: 0.3rem;
+  color: var(--ink);
+  font-size: 0.91rem;
+  text-decoration: none;
+}
+
+.chapterList a:hover {
+  color: var(--ink);
+  background: var(--accent-wash);
+}
+
+.chapterNumber {
+  color: var(--accent);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.chapterName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chapterList .arrow {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .specimen {
+    width: min(100%, 37rem);
+  }
+
+  .quickInner {
+    display: block;
+  }
+
+  .quickTitle {
+    margin-bottom: 0.7rem;
+  }
+
+  .chapterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+@media (max-width: 560px) {
+  .hero {
+    padding-block: 3rem 2.65rem;
+  }
+
+  .title {
+    font-size: clamp(2.8rem, 13vw, 4rem);
+  }
+
+  .chapterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .gloss {
+    gap: 0.5rem;
+  }
+
+  .gloss dd {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
 }
