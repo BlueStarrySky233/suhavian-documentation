@@ -30,13 +30,13 @@ sidebar_position: 1
    - `Nenaj`「女人」；`ţäta` 标记所有格关系；`Ojax`「猫」，从句的主语；`tapunetuţas`「睡-过去」；`axutažuţas`「离开-过去」。
    - 这里用 `ţäta` 表示「其猫」：被修饰的名词 `Nenaj` 是从句里 `Ojax` 的所有者。
 
-## 与 `ţäno` 宾语从句的区别
+## 与 `njeso` 宾语从句的区别
 
-`ţäno` 在关系从句中标示旁格角色，紧贴被修饰名词之后；宾语从句的 `ţäno` 则标出整个从句的边界，位于从句之后、主句谓语之前。两者的位置和功能不同，见[5.3 宾语从句](/docs/grammar/object-clauses)。
+`ţäno` 在关系从句中标示旁格角色，紧贴被修饰名词之后；宾语从句的 `njeso` 则标出整个从句的边界，位于从句之后、主句谓语之前。两者的位置和功能不同，见[5.3 宾语从句](/docs/grammar/object-clauses)。
 
 ## 相关条目
 
-- [5.3 宾语从句](/docs/grammar/object-clauses)：`ţäno` 标记整个宾语从句。
+- [5.3 宾语从句](/docs/grammar/object-clauses)：`njeso` 标记整个宾语从句。
 - [8.5 嵌套疑问](/docs/questions-and-negation/embedded-questions)：嵌入疑问从句的陈述语序。
 - [4.1 时态后缀](/docs/verbs/tense-suffixes)：`nixasouţas`、`tapunetuţas` 等过去时形式。
 - [1.1 字母表](/docs/orthography/alphabet)：关系标记中的 `ţ` 等字母。

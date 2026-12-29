@@ -12,7 +12,7 @@ sidebar_position: 6
 | 句子否定 | 谓语 + `ei` | **I Abam čučodaut ei.**「我不喝水。」 |
 | 名词否定 | `taneix` / `akuč` | **Akuč Abam čučodaut.**「没人喝水。」 |
 | 部分否定 | 限定词 + `ei` | **Kikaj ei Ojax tapunetut.**「猫并非都睡觉。」 |
-| 否定提升 | 否定留在主句谓语 | **I xan şijet ţäno ažuticetut ei.**「我不认为他会来。」 |
+| 否定提升 | 否定留在主句谓语 | **I xan şijet njeso ažuticetut ei.**「我不认为他会来。」 |
 
 ## 例句拆解
 
