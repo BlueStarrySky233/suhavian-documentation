@@ -5,6 +5,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 const config = {
   title: '苏哈维语文档',
   tagline: 'Suhavian 发音、词形与句法',
+  favicon: 'img/suhavian-mark.png',
   future: {v4: true},
   url: 'https://bluestarrysky233.github.io',
   baseUrl: '/suhavian-documentation',
@@ -36,6 +37,7 @@ const config = {
       colorMode: {respectPrefersColorScheme: true},
       navbar: {
         title: '苏哈维语',
+        logo: {src: 'img/suhavian-mark.png', alt: '', width: 32, height: 32},
         items: [
           {
             type: 'docSidebar',
